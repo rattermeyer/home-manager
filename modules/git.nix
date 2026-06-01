@@ -19,19 +19,18 @@
   ];
   programs.git = {
     enable = true;
-    settings = {
-      user.name = "Richard Attermeyer";
-      user.email = "richard.attermeyer@gmail.com";
-      init.defaultBranch = "main";
-    };
+    user.name = "Richard Attermeyer";
+    user.email = "richard.attermeyer@gmail.com";
     ignores = [
       "*~"
       "*.swp"
       ".env"
     ];
     lfs.enable = true;
-  };
-  programs.delta = {
-    enable = true;
+    extraConfig = {
+      init.defaultBranch = "main";
+      credential.helper = "store";
+      user.signkey = "23FAAEF94DD2561171593617239BFA2C2937DD25";
+    };
   };
 }

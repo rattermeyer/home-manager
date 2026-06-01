@@ -44,6 +44,9 @@
     pkgs.csvkit
     pkgs.sqlite
     pkgs.duckdb
+    pkgs.audible-cli
+    pkgs.opusTools
+    pkgs.aaxtomp3
     # tmux alternative
     pkgs.zellij
     pkgs.terminator
@@ -73,10 +76,12 @@
     pkgs.zellij
     # Java related stuff
     pkgs.gradle
+    pkgs.graalvmPackages.graalvm-ce
+    pkgs.quarkus
     # C++ related stuff
     pkgs.gcc
     pkgs.conan
-    pkgs.vcpkg-tool
+    pkgs.vcpkg
     pkgs.ninja
     pkgs.cmake
     pkgs.doxygen
@@ -89,10 +94,12 @@
     pkgs.jinja2-cli
     pkgs.python313Packages.pip
     pkgs.python313Packages.pygments
+    pkgs.python313Packages.requests
+    pkgs.python313Packages.selenium
     # Node / Typescript
-    pkgs.pnpm
-    pkgs.nodejs_22
+    pkgs.nodejs_24
     pkgs.volta
+    pkgs.pnpm
     # Rust
     pkgs.rustc
     pkgs.cargo
@@ -131,5 +138,11 @@
     enableZshIntegration = true;
     fuzzySearchFactor = 2;
     keyScheme = "vim";
+  };
+
+  programs.direnv = {
+    enable = true;
+    enableZshIntegration = true;
+    nix-direnv.enable = true;
   };
 }

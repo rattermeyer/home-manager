@@ -79,11 +79,13 @@ command_not_found_handler() {
         export PATH=$VOLTA_HOME/bin:$PATH
         export KREW_ROOT=$HOME/.krew
         export PATH=$KREW_ROOT/bin:$PATH
+        export PATH=$PATH:~/.local/bin
 	eval "$(starship init zsh)"
         
         ##THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
         #export SDKMAN_DIR="$HOME/.sdkman"
         #[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+	export VCPKG_ROOT="${pkgs.vcpkg.outPath}/share/vcpkg"
     '';
   };
   programs.zsh.oh-my-zsh = {
@@ -92,7 +94,6 @@ command_not_found_handler() {
     plugins = [
       "git"
       "sudo"
-      "dotenv"
       "gitignore"
       "kubectl"
       "zoxide"
