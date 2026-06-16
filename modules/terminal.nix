@@ -47,6 +47,7 @@
     pkgs.audible-cli
     pkgs.opusTools
     pkgs.aaxtomp3
+    pkgs.buf
     # tmux alternative
     pkgs.zellij
     pkgs.terminator
@@ -89,13 +90,15 @@
     pkgs.cppcheck
     pkgs.valgrind
     # Python
-    pkgs.python313
-    pkgs.python313Packages.jinja2
+    (pkgs.python313.withPackages (ppkgs: [
+      ppkgs.jinja2
+      ppkgs.pip
+      ppkgs.pygments
+      ppkgs.requests
+      ppkgs.selenium
+      ppkgs.uv
+    ]))
     pkgs.jinja2-cli
-    pkgs.python313Packages.pip
-    pkgs.python313Packages.pygments
-    pkgs.python313Packages.requests
-    pkgs.python313Packages.selenium
     # Node / Typescript
     pkgs.nodejs_24
     pkgs.volta
@@ -123,6 +126,7 @@
     pkgs.opentofu
     # linecount
     pkgs.loccount
+    # AI Coding
   ];
 
   programs.ripgrep.enable = true;
@@ -144,5 +148,9 @@
     enable = true;
     enableZshIntegration = true;
     nix-direnv.enable = true;
+  };
+  programs.delta = {
+    enable = true;
+    enableGitIntegration = true;
   };
 }

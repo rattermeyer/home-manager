@@ -21,16 +21,6 @@ in
     pkgs.vimPlugins.lazy-nvim
 
   ];
-  programs.neovim = {
-    enable = true;
-    defaultEditor = true;
-    vimAlias = true;
-  };
-  programs.neovim.plugins = [
-    pkgs.vimPlugins.nvim-tree-lua
-    pkgs.vimPlugins.nvim-surround
-    pkgs.vimPlugins.neo-tree-nvim
-  ];
   programs.nixvim = {
     enable = true;
     opts = {
@@ -43,10 +33,16 @@ in
       ];
       termguicolors = true;
     };
+    colorschemes.tokyonight.enable = true;
     plugins.lightline.enable = true;
     plugins.nvim-surround.enable = true;
     plugins.airline.enable = true;
     plugins.neo-tree.enable = true;
+    plugins.aerial.enable = true;
+    plugins.fugitive.enable = true;
+    plugins.fugit2.enable = true;
+    plugins.toggleterm.enable = true;
+    plugins.nix.enable = true;
 
   };
 }

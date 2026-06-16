@@ -12,6 +12,22 @@
   ];
 
 
+  programs.starship = {
+    enable = true;
+    settings = {
+      aws.style = "bold #ffb86c";
+      cmd_duration.style = "bold #f1fa8c";
+      directory.style = "bold #50fa7b";
+      hostname.style = "bold #ff5555";
+      git_branch.style = "bold #ff79c6";
+      git_status.style = "bold #ff5555";
+      username = {
+        format = "[$user]($style) on ";
+        style_user = "bold #bd93f9";
+      };
+    };
+  };
+
   programs.zsh = {
     enable = true;
     autosuggestion = {
@@ -69,9 +85,6 @@ command_not_found_handler() {
       export LANG=en_US.UTF-8
       export LANGUAGE=en_US.UTF-8
 
-
-        source ~/.p10k.zsh
-        POWERLEVEL9K_DISABLE_CONFIGURATION_WIZARD=true
         export PATH=$PATH:~/.rd/bin
         #eval "$(zoxide init zsh)"
         export VOLTA_HOME=$HOME/.volta
@@ -97,6 +110,7 @@ command_not_found_handler() {
       "gitignore"
       "kubectl"
       "zoxide"
+      "direnv"
     ];
 
 #    theme = "robbyrussell";
