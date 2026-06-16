@@ -17,10 +17,6 @@ in
     nixvim.homeModules.nixvim
   ];
 
-  home.packages = [
-    pkgs.vimPlugins.lazy-nvim
-
-  ];
   programs.nixvim = {
     enable = true;
     opts = {
@@ -32,6 +28,12 @@ in
         "noselect"
       ];
       termguicolors = true;
+    };
+    nixpkgs.buildPlatform = {
+      system = "x86_64-linux";
+    };
+    nixpkgs.hostPlatform = {
+      system = "x86_64-linux";
     };
     colorschemes.tokyonight.enable = true;
     plugins.lightline.enable = true;
