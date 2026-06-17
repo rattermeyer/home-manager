@@ -4,47 +4,42 @@
   lib,
   ...
 }:
-let
-  nixvim = import (
-    builtins.fetchGit {
-      url = "https://github.com/nix-community/nixvim";
-      ref = "main";
-    }
-  );
-in
 {
-  imports = [
-    nixvim.homeModules.nixvim
+  home.packages = [
   ];
-
-  programs.nixvim = {
+  programs.neovim = {
     enable = true;
-    opts = {
-      number = true;
-      shiftwidth = 2;
-      completeopt = [
-        "menu"
-        "menuone"
-        "noselect"
-      ];
-      termguicolors = true;
-    };
-    nixpkgs.buildPlatform = {
-      system = "x86_64-linux";
-    };
-    nixpkgs.hostPlatform = {
-      system = "x86_64-linux";
-    };
-    colorschemes.tokyonight.enable = true;
-    plugins.lightline.enable = true;
-    plugins.nvim-surround.enable = true;
-    plugins.airline.enable = true;
-    plugins.neo-tree.enable = true;
-    plugins.aerial.enable = true;
-    plugins.fugitive.enable = true;
-    plugins.fugit2.enable = true;
-    plugins.toggleterm.enable = true;
-    plugins.nix.enable = true;
+    plugins = [
+      pkgs.vimPlugins.aerial-nvim
+      {
+        plugin = pkgs.vimPlugins.tokyonight-nvim;
+        config = "colorscheme tokyonight";
+      }
+      pkgs.vimPlugins.dracula-nvim
+      pkgs.vimPlugins.editorconfig-nvim
+      pkgs.vimPlugins.fugit2-nvim
+      pkgs.vimPlugins.gitignore-nvim
+      pkgs.vimPlugins.go-nvim
+      pkgs.vimPlugins.markdown-nvim
+      pkgs.vimPlugins.multicursor-nvim
+      pkgs.vimPlugins.nvim-java
+      pkgs.vimPlugins.nvim-surround
+      pkgs.vimPlugins.nvim-web-devicons
+      pkgs.vimPlugins.neo-tree-nvim
+      pkgs.vimPlugins.outline-nvim
+      pkgs.vimPlugins.plantuml-nvim
+      pkgs.vimPlugins.telescope-nvim
+      pkgs.vimPlugins.telescope-fzf-native-nvim
+      pkgs.vimPlugins.telescope-file-browser-nvim
+      pkgs.vimPlugins.toggleterm-nvim
+      pkgs.vimPlugins.typescript-nvim
+      pkgs.vimPlugins.which-key-nvim
+      pkgs.vimPlugins.fugitive
 
+    ];
+    #extraConfig = ''
+    #  colorscheme tokyonight
+    #'';
   };
 }
+

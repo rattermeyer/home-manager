@@ -8,8 +8,8 @@
   imports = [
     modules/terminal.nix
     modules/zsh.nix
-    modules/neovim.nix
     modules/git.nix
+    modules/neovim.nix
   ];
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
