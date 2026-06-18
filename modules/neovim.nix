@@ -15,10 +15,16 @@
         plugin = pkgs.vimPlugins.tokyonight-nvim;
         config = "colorscheme tokyonight";
       }
+      pkgs.vimPlugins.coc-nvim
+      pkgs.vimPlugins.coc-cmake
+      pkgs.vimPlugins.coc-clangd
+      pkgs.vimPlugins.coc-yaml
       pkgs.vimPlugins.dracula-nvim
       pkgs.vimPlugins.fugit2-nvim
       pkgs.vimPlugins.gitignore-nvim
       pkgs.vimPlugins.go-nvim
+      pkgs.vimPlugins.lualine-nvim
+	  # TODO: evaluate git-prompt-lualine-nvim
       pkgs.vimPlugins.markdown-nvim
       pkgs.vimPlugins.multicursor-nvim
       {
@@ -36,17 +42,25 @@
       pkgs.vimPlugins.telescope-nvim
       pkgs.vimPlugins.telescope-fzf-native-nvim
       pkgs.vimPlugins.telescope-file-browser-nvim
+      pkgs.vimPlugins.nvim-treesitter
+      pkgs.vimPlugins.nvim-treesitter-textobjects
+      pkgs.vimPlugins.nvim-treesitter-parsers.cmake
+      pkgs.vimPlugins.nvim-treesitter-parsers.cpp
       pkgs.vimPlugins.typescript-nvim
       pkgs.vimPlugins.which-key-nvim
       pkgs.vimPlugins.fugitive
+      pkgs.vimPlugins.vim-sneak
       # not working (?)
       {
         plugin = pkgs.vimPlugins.outline-nvim;
 	config = ''lua require("outline").setup({})'';
       }
-
-
     ];
+    extraConfig = ''
+      set number
+      set cursorline
+      syntax on
+    '';
   };
 }
 
