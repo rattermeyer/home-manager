@@ -28,6 +28,8 @@
     };
   };
 
+  home.file.".oh-my-zsh/custom/completions/_openspec".source = ./zsh/completions/_openspec;
+
   programs.zsh = {
     enable = true;
     autosuggestion = {
@@ -103,7 +105,7 @@ command_not_found_handler() {
   };
   programs.zsh.oh-my-zsh = {
     enable = true;
-    custom = "$HOME/.oh-my-zsh/custom/";
+    custom = "${config.home.homeDirectory}/.oh-my-zsh/custom/";
     plugins = [
       "git"
       "sudo"

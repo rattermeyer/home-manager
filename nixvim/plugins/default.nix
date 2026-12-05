@@ -2,9 +2,13 @@
   imports = [
     ./aerial.nix
     ./autopairs.nix
+    ./bufferline.nix
+    ./cmake-tools.nix
     ./cmp.nix
-    ./conform.nix
     ./colorizer.nix
+    ./conform.nix
+    ./crates.nix
+    ./coverage.nix
     ./fugit2.nix
     ./fugitive.nix
     ./goto_preview.nix

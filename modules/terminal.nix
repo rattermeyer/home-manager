@@ -24,7 +24,7 @@
     # '')
 
     # Shell
-    pkgs.nixfmt-rfc-style
+    pkgs.nixfmt
     pkgs.ripgrep
     pkgs.lsd
     pkgs.bat
@@ -45,16 +45,17 @@
     pkgs.sqlite
     pkgs.duckdb
     pkgs.audible-cli
-    pkgs.opusTools
+    pkgs.opus-tools
     pkgs.aaxtomp3
     pkgs.buf
-    # tmux alternative
-    pkgs.zellij
-    pkgs.terminator
+    pkgs.cz-cli
+    pkgs.conventional-changelog-cli
+    pkgs.scc
     pkgs.starship
     pkgs.zsh-powerlevel10k
     pkgs.meslo-lgs-nf
     pkgs.fzf
+    pkgs.gpg-tui
     pkgs.devbox
     pkgs.nerd-fonts.fira-code
     pkgs.nerd-fonts.fira-mono
@@ -74,7 +75,7 @@
     pkgs.ranger
     pkgs.yazi
     # Tmux alternative
-    pkgs.zellij
+    # pkgs.zellij
     # Java related stuff
     pkgs.gradle
     pkgs.graalvmPackages.graalvm-ce
@@ -103,6 +104,7 @@
     pkgs.nodejs_24
     pkgs.volta
     pkgs.pnpm
+    pkgs.bun
     # Rust
     pkgs.rustc
     pkgs.cargo
@@ -127,6 +129,11 @@
     # linecount
     pkgs.loccount
     # AI Coding
+    # Linter
+    pkgs.markdownlint-cli2
+    # SBOM
+    pkgs.syft
+    pkgs.trivy
   ];
 
   programs.ripgrep.enable = true;

@@ -42,6 +42,8 @@
       pkgs.vimPlugins.telescope-nvim
       pkgs.vimPlugins.telescope-fzf-native-nvim
       pkgs.vimPlugins.telescope-file-browser-nvim
+      pkgs.vimPlugins.telescope-live-grep-args-nvim
+      pkgs.vimPlugins.telescope-ast-grep-nvim
       pkgs.vimPlugins.nvim-treesitter
       pkgs.vimPlugins.nvim-treesitter-textobjects
       pkgs.vimPlugins.nvim-treesitter-parsers.cmake
@@ -61,6 +63,19 @@
       set cursorline
       syntax on
     '';
+    extraLuaConfig = ''
+      vim.g.mapleader = " "
+
+      vim.keymap.set("n", "<leader>st", function()
+        local token = vim.fn.expand("<cword>")
+        require("telescope.builtin").live_grep({
+          default_text = token,
+        })
+      end, { desc = "Search project for token under cursor" })
+    '';
+    programs.neovim = {
+      enable = true;
+    };
   };
 }
 
