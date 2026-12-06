@@ -22,11 +22,6 @@
   programs.git = {
     enable = true;
     settings = {
-        user = {
-	    name = "Richard Attermeyer";
-            email = "richard.attermeyer@gmail.com";
-	    signingkey = "~/.ssh/id_ed25519_signing.pub";
-	};
         init.defaultBranch = "main";
         credential.helper = "store";
 	gpg.format = "ssh";

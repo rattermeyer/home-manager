@@ -13,10 +13,8 @@
 #    modules/neovim.nix
     ./nixvim
   ];
-  # Home Manager needs a bit of information about you and the paths it should
-  # manage.
-  home.username = "richard";
-  home.homeDirectory = "/home/richard";
+  # Identity (username / home directory) lives in hosts/<machine>.nix so this
+  # module set can be shared across machines.
 
   # This value determines the Home Manager release that your configuration is
   # compatible with. This helps avoid breakage when a new Home Manager release
