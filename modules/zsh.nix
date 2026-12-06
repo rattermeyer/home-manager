@@ -8,7 +8,7 @@
 let
   # Local antora-tracer checkout. The wrapper runs the built CLI directly, so it
   # tracks the local build instead of a published version.
-  repo = "${config.home.homeDirectory}/devel/git/antora-tracer/core-shell-completion";
+  repo = "${config.home.homeDirectory}/devel/git/antora-tracer/core";
 
   antora-tracer = pkgs.writeShellScriptBin "antora-tracer" ''
     exec ${pkgs.nodejs}/bin/node ${repo}/lib/src/cli.js "$@"
