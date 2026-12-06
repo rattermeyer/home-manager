@@ -42,4 +42,12 @@
     ];
     lfs.enable = true;
   };
+  programs.lazyworktree = {
+    enable = true;
+    enableZshIntegration = true;
+    settings = {
+      worktree_dir = "~/.local/share/worktrees";
+      layout = "top";
+    };
+  };
 }
