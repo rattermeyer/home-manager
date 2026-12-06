@@ -1,0 +1,21 @@
+layout {
+  default_tab_template {
+      pane size=1 borderless=true {
+          plugin location="zellij:tab-bar"
+      }
+      children
+      pane size=2 borderless=true {
+          plugin location="zellij:status-bar"
+      }
+  }
+  swap_tiled_layout name="one" {
+    tab max_panes=4 {
+      pane
+      pane
+    }
+    tab max_panes=5 {
+      pane size="66%"
+      pane size="33%"
+    }
+  }
+}

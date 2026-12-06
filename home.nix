@@ -9,6 +9,7 @@
     modules/terminal.nix
     modules/zsh.nix
     modules/git.nix
+    modules/zellij.nix
 #    modules/neovim.nix
     ./nixvim
   ];
