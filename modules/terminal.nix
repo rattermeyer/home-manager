@@ -4,6 +4,20 @@
   lib,
   ...
 }:
+let
+  # zellij 0.46+ is not in nixos-26.05 (ships 0.45.1); pin just this package
+  # to nixpkgs-unstable. Rev 0239e85 = nixpkgs-unstable, zellij 0.46.0.
+  unstable =
+    import
+      (builtins.fetchTarball {
+        url = "https://github.com/NixOS/nixpkgs/archive/0239e8531fa85b5e6c75eb4bac462c20a9aae230.tar.gz";
+        sha256 = "sha256-yWdn0ZJynCd2MH6Phnh4CBRNBgvkEQt07eGAvPh0yQ8=";
+      })
+      {
+        inherit (pkgs) config overlays;
+        system = pkgs.stdenv.hostPlatform.system;
+      };
+in
 {
   home.packages = [
     # # Adds the 'hello' command to your environment. It prints a friendly
@@ -74,8 +88,8 @@
     # File Manager
     pkgs.ranger
     pkgs.yazi
-    # Tmux alternative
-    # pkgs.zellij
+    # Tmux alternative — 0.46+ from pinned nixpkgs-unstable
+    unstable.zellij
     # Java related stuff
     pkgs.gradle
     pkgs.graalvmPackages.graalvm-ce
